@@ -7,9 +7,10 @@
 # Building, tagging and running the container
  ## Ubuntu24.04:
 1. docker build -t my-hello-app
-2. docker run my-hello-app
+2. docker run --rm my-hello-app
 3. docker ps -a
-4. docker logs 7ebd >> README.md
+4. docker images && docker ps
+5. docker logs 7ebd >> README.md
 
 ```
 My name is DUUUUUULA
@@ -29,6 +30,12 @@ A container is an excutable software package that has everything needed to run a
 1. Use NAME = ${1:-Friend}  **(Using a positional parameter $1 to set NAME to the first argument or fall back to "Friend" as the default case)**
 2. Sub CMD with ENTRYPOINT **(to lock hello.sh as the main excutable while anything else typed into the terminal is considered an argument)**
 3. Rebuild the image to apply changes and enjoy
+
+
+```
+docker build -f Dockerfile.alpine -t my-hello-app .
+docker run --rm my-hello-app Alaa
+```
 
 - B: 
 1. .dockerignore tells docker which files and folders to exclude before building an image => Hence smaller,faster and secure images
